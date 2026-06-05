@@ -18,15 +18,12 @@ st.title("💳 Credit Card Fraud Detection using DBSCAN")
 
 # LOAD DATA
 
+from pathlib import Path
+
 @st.cache_data
 def load_data():
-    df = pd.read_csv("creditcard_sample.csv")
-
-    # Sample data for faster DBSCAN
-    df = df.sample(10000, random_state=42)
-
-    return df
-
+    csv_path = Path(__file__).resolve().parent / "creditcard_sample.csv"
+    return pd.read_csv(csv_path)
 df = load_data()
 
 # DATASET INFO
